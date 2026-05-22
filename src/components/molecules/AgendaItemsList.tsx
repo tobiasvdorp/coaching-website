@@ -2,7 +2,7 @@
 import Image from "next/legacy/image";
 import Link from "next/link";
 import { AgendaItem } from "@/components/organisms/AgendaItems";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import Input from "@/components/Standard/Input";
 import {
@@ -18,17 +18,14 @@ type AgendaItemsProps = {
 };
 export default function AgendaItemsList(agendaItems: AgendaItemsProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [results, setResults] = useState(agendaItems.agendaItems);
 
-  // When the search term changes, set the results
-  useEffect(() => {
-    const filteredResults = agendaItems.agendaItems.filter((item) => {
+  const results = useMemo(() => {
+    return agendaItems.agendaItems.filter((item) => {
       return (
         item.data.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.data.shortText.toLowerCase().includes(searchTerm.toLowerCase())
       );
     });
-    setResults(filteredResults);
   }, [agendaItems.agendaItems, searchTerm]);
 
   return (

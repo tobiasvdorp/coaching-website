@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/legacy/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -21,9 +21,11 @@ type NavContent = {
 const NavLinks = ({
   links,
   pathname,
+  onNavigate,
 }: {
   links: NavLink[];
   pathname: string;
+  onNavigate?: () => void;
 }) => (
   <>
     {links.map(({ url, label }, index) => (
@@ -32,6 +34,7 @@ const NavLinks = ({
           key={index}
           href={url}
           className={`${pathname === url ? "text-red-700" : "text-black"}`}
+          onClick={onNavigate}
         >
           {label}
         </Link>
@@ -48,10 +51,6 @@ export default function Navbar({ links, logoSrc }: NavContent) {
     open: { opacity: 1, x: 0 },
     closed: { opacity: 0, x: "100%" },
   };
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   return (
     <nav className="py-2 bg-neutral shadow-md px-4 fixed w-screen z-10 h-[69px] list-none	">
@@ -114,9 +113,17 @@ export default function Navbar({ links, logoSrc }: NavContent) {
               transition={{ duration: 0.3 }}
             >
               <ul className="flex flex-col p-6 md:p-8 divide-y">
-                <NavLinks links={links} pathname={pathname} />
+                <NavLinks
+                  links={links}
+                  pathname={pathname}
+                  onNavigate={() => setIsOpen(false)}
+                />
                 <div className="flex items-center gap-2 pt-4">
-                  <Button url="/contact" text="Contact"></Button>
+                  <Button
+                    url="/contact"
+                    text="Contact"
+                    onClick={() => setIsOpen(false)}
+                  ></Button>
                 </div>
               </ul>
             </motion.div>

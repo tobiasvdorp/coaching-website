@@ -8,7 +8,6 @@ export async function POST(request: Request) {
 
   // We need console logs for debugging the recaptcha
   /* eslint-disable no-console */
-  /* eslint-disable @typescript-eslint/ban-ts-comment */
 
   // Verifieer de reCAPTCHA
   let res: { data?: { success: boolean; score: number } } = {};
@@ -118,5 +117,4 @@ export async function POST(request: Request) {
     );
   }
   /* eslint-enable no-console */
-  /* eslint-enable @typescript-eslint/ban-ts-comment */
 }

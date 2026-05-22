@@ -74,7 +74,7 @@ export function ContactFormInside(props: ContactFormProps) {
         } else {
           null;
         }
-      } catch (err) {
+      } catch {
         setError(
           "Er is iets misgegaan met het versturen van het formulier. Probeer het later opnieuw."
         );

@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
   /* Primary */
@@ -46,16 +44,18 @@
   );
 }
 
-.prose a.button {
-  @apply no-underline h-10 hover:underline;
+@layer base {
+  .prose a.button {
+    @apply no-underline h-10 hover:underline;
+  }
+  a:not(a.card) {
+    @apply hover:underline hover:underline-offset-4;
+  }
+  /*
+  a:not(nav a):not(.button):not(.card) {
+    @apply underline underline-offset-4;
+  } */
 }
-a:not(a.card) {
-  @apply hover:underline hover:underline-offset-4;
-}
-/*
-a:not(nav a):not(.button):not(.card) {
-  @apply underline underline-offset-4;
-} */
 
 .important {
   display: none;
